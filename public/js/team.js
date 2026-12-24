@@ -30,7 +30,7 @@ function draw() {
   const fresh = leads.filter((l) => l.stage === 'New').length;
   const active = leads.filter((l) => !['Won', 'Lost'].includes(l.stage));
   $('#headline').textContent = late ? `${late} ${late === 1 ? 'call is' : 'calls are'} late` : fresh ? `${fresh} to call` : 'Every new lead has been called';
-  $('#money').textContent = `${active.length} open leads worth ${inr(active.reduce((s, l) => s + l.estimate.cost, 0))} at list price.`;
+  $('#money').textContent = `${active.length} open ${active.length === 1 ? 'lead' : 'leads'} worth ${inr(active.reduce((s, l) => s + l.estimate.cost, 0))} at list price.`;
   const found = matching();
   $('#tabs').replaceChildren(...stages.map((s) => h('button', { 'aria-pressed': String(s === shownStage), onclick: () => { shownStage = s; draw(); } }, `${s} ${found.filter((l) => l.stage === s).length}`)));
   $('#board').replaceChildren(...stages.map((stage) => {

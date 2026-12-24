@@ -135,5 +135,8 @@ export async function openDesk(start) {
     button.disabled = false;
     button.textContent = 'Log in';
   });
+  const loading = h('p', { role: 'status', style: 'padding: 32px 24px; font-size: 1.25rem' }, 'Loading. This can take up to 30 seconds.');
+  $('main').prepend(loading);
   await attempt();
+  loading.remove();
 }
