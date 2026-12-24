@@ -37,7 +37,8 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': N8N_KEY },
       body: JSON.stringify({ action, payload: cleaned }),
-      signal: AbortSignal.timeout(9000),
+      // n8n Cloud can need half a minute when it has been idle
+      signal: AbortSignal.timeout(55000),
     });
     const data = await answer.json();
     if (answer.ok && (data.record || data.records)) return res.status(200).json(data);
@@ -46,5 +47,5 @@ export default async function handler(req, res) {
   } catch (error) {
     console.error('n8n could not be reached:', error.message);
   }
-  return res.status(502).json({ error: 'We could not save this just now. Wait a minute and try again.' });
+  return res.status(502).json({ error: 'The system did not answer in time. Wait a minute and try again.' });
 }

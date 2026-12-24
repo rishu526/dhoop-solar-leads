@@ -123,8 +123,17 @@ export async function openDesk(start) {
   };
   $('#gate-form').addEventListener('submit', async (event) => {
     event.preventDefault();
+    const button = event.target.querySelector('button');
+    if (button.disabled) return;
     passcode.set($('#passcode').value);
+    button.disabled = true;
+    button.textContent = 'Logging in…';
+    error.textContent = '';
+    const slow = setTimeout(() => { button.textContent = 'Still working, up to 30 seconds…'; }, 4000);
     await attempt();
+    clearTimeout(slow);
+    button.disabled = false;
+    button.textContent = 'Log in';
   });
   await attempt();
 }
