@@ -1,0 +1,59 @@
+body { background: var(--sky); font-size: 1rem; }
+.bar { background: var(--sun); display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; }
+.brand { font: 700 1.625rem/1 var(--head); text-decoration: none; }
+main { padding: 28px 24px 48px; }
+h1 { font-size: 2.5rem; font-weight: 700; }
+.gate { max-width: 420px; margin: 8vh auto; background: var(--white); padding: 32px; border-radius: 4px; }
+.gate form { display: grid; gap: 12px; margin-top: 20px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 20px; }
+.head p { margin-top: 8px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.tools .field { width: 260px; }
+.plain { min-height: 50px; border: 1px solid var(--ink); border-radius: 4px; background: none; font-weight: 600; font: 600 1rem Hind, sans-serif; color: inherit; padding: 4px 16px 2px; cursor: pointer; }
+.plain:hover { background: var(--white); }
+.tabs { display: none; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 16px; align-items: start; overflow-x: auto; }
+.stage > h2 { font-size: 1.375rem; font-weight: 600; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.stage ul { list-style: none; display: grid; gap: 8px; }
+.lead { display: block; width: 100%; text-align: left; background: var(--white); border: 0; border-left: 6px solid #a9b8d6; padding: 12px 14px 10px; font: inherit; line-height: 1.4; color: inherit; cursor: pointer; }
+.lead:hover { background: #f8faff; }
+.lead.Hot { border-left-color: var(--sun); }
+.lead strong { display: block; font-size: 1.0625rem; }
+.lead .facts { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.lead .due { display: block; margin-top: 4px; }
+.late { color: var(--red); font-weight: 600; }
+.none { padding: 10px 0; }
+
+dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 0; border-radius: 4px; padding: 0; color: var(--ink); }
+dialog::backdrop { background: rgba(15, 33, 72, .6); }
+.d-head { background: var(--panel); color: var(--white); padding: 24px 28px 20px; display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+.d-head h2 { font-size: 2.125rem; margin-bottom: 6px; }
+.d-head button { background: none; border: 1px solid #9fb3e2; border-radius: 4px; color: inherit; font: 600 1rem Hind, sans-serif; min-height: 44px; padding: 4px 14px 2px; cursor: pointer; }
+.d-head button:focus-visible { outline-color: var(--sun); }
+.d-body { padding: 24px 28px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.d-body h3 { font-size: 1.375rem; font-weight: 600; margin-bottom: 8px; }
+.pairs div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0 5px; border-bottom: 1px solid #d3dbea; }
+.pairs dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.d-form { display: grid; gap: 14px; align-content: start; }
+.d-form textarea { min-height: 92px; resize: vertical; }
+.wide { grid-column: 1 / -1; }
+.log { list-style: none; display: grid; gap: 10px; }
+.log time { display: block; font-size: .9375rem; color: #44547a; }
+.log .noted { border-left: 4px solid var(--sun); padding-left: 12px; overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px 8px; padding: 4px 16px; }
+  .tabs button { flex: none; min-height: 46px; border: 1px solid var(--ink); border-radius: 4px; background: none; color: inherit; font: 600 1rem Hind, sans-serif; padding: 4px 14px 2px; cursor: pointer; }
+  .tabs button[aria-pressed=true] { background: var(--ink); color: var(--white); }
+  .board { display: block; }
+  .stage:not(.shown) { display: none; }
+  main { padding: 20px 16px 40px; }
+  .bar { padding-inline: 16px; }
+}
+@media (max-width: 620px) {
+  h1 { font-size: 2.125rem; }
+  .tools, .tools .field { width: 100%; }
+  .tools .plain { flex: 1; }
+  .d-body { grid-template-columns: 1fr; padding: 20px 18px; gap: 22px; }
+  .d-head { padding: 20px 18px 16px; }
+}

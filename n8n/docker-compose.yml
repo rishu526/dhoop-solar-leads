@@ -1,0 +1,16 @@
+# Runs n8n on your own computer for testing. For a live site use n8n Cloud or a server with HTTPS.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:1.123.112
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+      N8N_RUNNERS_ENABLED: "true"
+      DB_SQLITE_POOL_SIZE: "4" # keep this: without it, saves that arrive together can fail
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:

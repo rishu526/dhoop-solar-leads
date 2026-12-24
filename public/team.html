@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leads: Dhoop Rooftop</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/team.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="/">Dhoop Rooftop</a><a href="/">Open the website</a></header>
+
+<main>
+  <section class="gate" id="gate" hidden>
+    <h1>Team login</h1>
+    <form id="gate-form">
+      <div class="field"><label for="passcode">Team passcode</label><input id="passcode" type="password" autocomplete="current-password" required></div>
+      <p class="error" id="gate-error" role="alert"></p>
+      <button class="button">Log in</button>
+    </form>
+  </section>
+
+  <div id="desk" hidden>
+    <div class="head">
+      <div><h1 id="headline"></h1><p id="money"></p></div>
+      <div class="tools">
+        <div class="field"><label for="search">Find a lead</label><input id="search" type="search" placeholder="Name, area or number"></div>
+        <button class="plain" id="refresh">Refresh</button>
+        <button class="plain" id="export">Download CSV</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a stage"></div>
+    <p class="error" id="desk-error" role="alert"></p>
+    <div class="board" id="board"></div>
+  </div>
+</main>
+
+<dialog id="lead" aria-labelledby="lead-name"></dialog>
+<script type="module" src="/js/team.js"></script>
+</body>
+</html>

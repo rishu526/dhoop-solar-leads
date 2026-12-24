@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhoop Rooftop: solar panels for homes in Jaipur</title>
+<meta name="description" content="Move one slider to see how many solar panels your roof needs, what they cost and what you could save each month.">
+<meta name="theme-color" content="#ffc52e">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/khand-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the calculator</a>
+<header class="top">
+  <a class="brand" href="/">Dhoop Rooftop</a>
+  <nav aria-label="Main"><a href="#steps">What happens next</a><a href="#figures">How we work it out</a><a class="top-cta" href="#enquiry">Book a roof visit</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>How many panels does your roof need?</h1>
+      <div class="controls">
+        <label for="bill">Your usual electricity bill <output id="bill-out" for="bill"></output></label>
+        <input id="bill" type="range" min="1000" max="20000" step="500" value="5000">
+        <fieldset class="areas">
+          <legend>Free space on the roof</legend>
+          <label><input type="radio" name="area" value="200"><span>200 sq ft</span></label>
+          <label><input type="radio" name="area" value="500" checked><span>500 sq ft</span></label>
+          <label><input type="radio" name="area" value="1000"><span>1,000 sq ft or more</span></label>
+        </fieldset>
+      </div>
+      <p class="answer" id="answer" aria-live="polite"></p>
+      <dl class="figures">
+        <div><dt>Saved each month</dt><dd id="saving"></dd></div>
+        <div><dt>System price</dt><dd id="cost"></dd></div>
+        <div><dt>Pays for itself in</dt><dd id="years"></dd></div>
+      </dl>
+      <a class="button" href="#enquiry">Book a roof visit</a>
+    </div>
+    <div class="roof" id="roof" role="img" aria-label="A house with solar panels on its roof"></div>
+  </section>
+
+  <section class="steps" id="steps">
+    <h2>What happens after you ask</h2>
+    <ol>
+      <li><h3>We call you</h3><p>One person from our team rings to check your bill and your roof. You keep the same person until the end.</p></li>
+      <li><h3>We measure the roof</h3><p>The visit covers shade, free space, wiring and where the inverter can go.</p></li>
+      <li><h3>You get a fixed price</h3><p>It lists every part by make and model. You decide in your own time.</p></li>
+      <li><h3>We fit it and do the paperwork</h3><p>We put up the panels and apply to your electricity company for the net meter.</p></li>
+    </ol>
+  </section>
+
+  <section class="enquiry" id="enquiry">
+    <div class="enquiry-side">
+      <h2>Book a roof visit</h2>
+      <p>We will bring this estimate with us and check it on your roof.</p>
+      <dl class="slip" id="slip"></dl>
+      <p class="small">Change the slider at the top and this updates.</p>
+    </div>
+    <div class="enquiry-form">
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+          <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="place">Area and city</label><input id="place" name="place" autocomplete="address-level2" maxlength="100" required></div>
+          <div class="field"><label for="email">Email <span>(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+        </div>
+        <div class="row three">
+          <div class="field"><label for="roofkind">Roof</label><select id="roofkind" name="roof"></select></div>
+          <div class="field"><label for="owner">Who owns the roof?</label><select id="owner" name="owner"></select></div>
+          <div class="field"><label for="timeline">When do you want it?</label><select id="timeline" name="timeline"></select></div>
+        </div>
+        <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="tick"><input type="checkbox" id="consent" name="consent"><span>You may call or message me about this estimate.</span></label>
+        <p class="error" id="error" role="alert"></p>
+        <button class="button" type="submit">Book a roof visit</button>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden></div>
+    </div>
+  </section>
+
+  <section class="method" id="figures">
+    <h2>How we work it out</h2>
+    <p>The numbers are a starting point, not a quote. These are the assumptions behind them.</p>
+    <table><tbody id="assumptions"></tbody></table>
+    <details><summary>Will my bill drop to zero?</summary><p>Usually not. Your electricity company still charges a fixed amount for the connection, so we never count on more than 90% of your bill.</p></details>
+    <details><summary>What about rain and cloudy days?</summary><p>Panels make less on those days. The monthly figure is an average across the year, and your home stays connected to the grid.</p></details>
+    <details><summary>Does it work in a power cut?</summary><p>A normal grid-connected system switches off in a power cut to protect the people repairing the line. If you need power then, ask us about adding a battery.</p></details>
+    <details><summary>Is a subsidy included?</summary><p>No. The price here is before any subsidy. We check what you can claim at the visit, because the rules change.</p></details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Dhoop Rooftop is a sample company made for this demonstration.</p>
+  <a href="/team">Team login</a>
+</footer>
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>

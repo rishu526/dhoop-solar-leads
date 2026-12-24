@@ -1,0 +1,910 @@
+{
+  "id": "dhoopSolarLeads1",
+  "name": "Dhoop Rooftop - Solar Leads",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Solar leads\n**New lead:** works out the solar system, scores the lead, saves it and answers the website. Hot leads go to Slack at once and the customer gets an email.\n\n**Team page:** reads the leads and saves notes and stages.\n\n**Every morning at 9:00:** sends the sales team a list of who to call.",
+        "width": 600,
+        "height": 300,
+        "color": 4
+      },
+      "id": "b7496f63-e3e3-4026-a35e-beb4ba86537f",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Set up once\n1. Create a data table with three text columns: **ref**, **status**, **data**.\n2. Copy the ID from the end of its web address into **Settings**.\n3. Open **Website and Team Page** and add a Header Auth credential. Name: **x-api-key**. Value: a long random key.\n4. Optional: connect Slack and Gmail in the grey steps, then right-click each and choose **Activate**.\n5. Activate the workflow and copy the **Production URL** for Vercel.",
+        "width": 640,
+        "height": 300,
+        "color": 5
+      },
+      "id": "c3251130-fe21-4386-8648-c4f6de79a1c9",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dhoop-leads",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "64ca3cd3-58b9-4486-954e-b9c9386f0883",
+      "name": "Website and Team Page",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        60
+      ],
+      "webhookId": "00302747-6d17-4daf-84d5-0061c7ba15a8"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "19ec6ca7-5767-4893-955c-8010fe829176",
+      "name": "Every Morning at 9:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b89e161d-ce3e-4993-b50a-18216f378659",
+              "name": "tableId",
+              "value": "PASTE-YOUR-DATA-TABLE-ID",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "04007d82-13b3-4658-955f-8050270863b8",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d7b187a3-9ca9-417a-a30e-33e035e1fb30",
+                    "leftValue": "={{ $json.body ? (['create','list'].includes($json.body.action) ? $json.body.action : 'change') : 'timer' }}",
+                    "rightValue": "create",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "New lead"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "764ce2ea-a1eb-4272-a242-2b9e68bfcfa9",
+                    "leftValue": "={{ $json.body ? (['create','list'].includes($json.body.action) ? $json.body.action : 'change') : 'timer' }}",
+                    "rightValue": "list",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Show all"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b94c052b-d152-4987-b8da-8714d004a55f",
+                    "leftValue": "={{ $json.body ? (['create','list'].includes($json.body.action) ? $json.body.action : 'change') : 'timer' }}",
+                    "rightValue": "change",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Look up or change"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8d59ff61-f3fb-4a74-ac43-e2f1b96cbad3",
+                    "leftValue": "={{ $json.body ? (['create','list'].includes($json.body.action) ? $json.body.action : 'change') : 'timer' }}",
+                    "rightValue": "timer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Timer"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "7f881547-1af0-48a8-bc53-bc1a5814616c",
+      "name": "What Is Needed?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        60,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Same rules as public/js/rules.js in the website\nconst storageKey = 'dhoop-leads';\nconst publicActions = ['create'];\nconst teamActions = ['list', 'update'];\n\nconst settings = {\n  company: 'Dhoop Rooftop',\n  tariff: 8,             // rupees per unit of electricity\n  unitsPerKw: 120,       // units one kW makes in a month\n  panelWatts: 540,\n  sqftPerKw: 100,        // free roof needed for one kW\n  costPerKw: 60000,      // rupees, before any subsidy\n  shareOfBill: 0.9,      // fixed charges stay, so never promise the whole bill\n  maxKw: 10,\n};\n\nconst stages = ['New', 'Contacted', 'Site visit', 'Won', 'Lost'];\nconst roofs = ['Flat concrete', 'Sloping sheet or tile', 'Not sure'];\nconst owners = ['I own it', 'My family owns it', 'I rent'];\nconst timelines = ['This month', 'In 1 to 3 months', 'Just finding out'];\nconst areas = [200, 500, 1000];\n\nfunction estimate(bill, area) {\n  const s = settings;\n  const wanted = Math.min(bill / s.tariff / s.unitsPerKw, area / s.sqftPerKw, s.maxKw);\n  const kw = Math.max(1, Math.floor(wanted * 2) / 2);\n  const units = kw * s.unitsPerKw;\n  const saving = Math.round(Math.min(units * s.tariff, bill * s.shareOfBill) / 50) * 50;\n  const cost = kw * s.costPerKw;\n  return { kw, units, saving, cost, panels: Math.ceil((kw * 1000) / s.panelWatts), sqft: kw * s.sqftPerKw, years: Math.round((cost / (saving * 12)) * 10) / 10 };\n}\n\nfunction score(lead) {\n  const points = [\n    ['Electricity bill', lead.bill >= 8000 ? 35 : lead.bill >= 4000 ? 28 : lead.bill >= 2000 ? 18 : 8],\n    ['Can decide on the roof', lead.owner === 'I own it' ? 30 : lead.owner === 'My family owns it' ? 20 : 0],\n    ['When they want it', lead.timeline === 'This month' ? 25 : lead.timeline === 'In 1 to 3 months' ? 15 : 5],\n    ['Roof type known', lead.roof === 'Not sure' ? 0 : 10],\n  ];\n  const total = points.reduce((sum, [, p]) => sum + p, 0);\n  const rating = total >= 75 ? 'Hot' : total >= 50 ? 'Warm' : 'Cool';\n  return { total, rating, points, callWithinHours: { Hot: 2, Warm: 24, Cool: 72 }[rating] };\n}\n\nconst text = (value, max) => String(value ?? '').replace(/\\s+/g, ' ').trim().slice(0, max);\nconst need = (ok, message) => { if (!ok) throw new Error(message); };\n\nfunction clean(action, input) {\n  if (action === 'list') return {};\n  if (action === 'update') {\n    const out = { ref: text(input.ref, 20), stage: text(input.stage, 20), note: text(input.note, 800) };\n    need(out.ref, 'The lead number is missing.');\n    need(!out.stage || stages.includes(out.stage), 'That stage does not exist.');\n    need(out.stage || out.note, 'Write a note or choose a stage.');\n    return out;\n  }\n  const out = {\n    name: text(input.name, 80), phone: String(input.phone ?? '').replace(/\\D/g, '').slice(-10), email: text(input.email, 120).toLowerCase(),\n    place: text(input.place, 100), bill: Number(input.bill), area: Number(input.area),\n    roof: text(input.roof, 40), owner: text(input.owner, 40), timeline: text(input.timeline, 40),\n  };\n  need(!text(input.website, 50), 'We could not accept this form.');\n  need(out.name.length > 1, 'Enter your name.');\n  need(/^[6-9]\\d{9}$/.test(out.phone), 'Enter a 10-digit mobile number.');\n  need(!out.email || /^[^\\s@<>]+@[^\\s@<>]+\\.[^\\s@<>]+$/.test(out.email), 'Check the email address.');\n  need(out.place.length > 1, 'Enter your area and city.');\n  need(out.bill >= 500 && out.bill <= 100000, 'Enter a monthly bill between ₹500 and ₹1,00,000.');\n  need(areas.includes(out.area), 'Choose how much roof is free.');\n  need(roofs.includes(out.roof) && owners.includes(out.owner) && timelines.includes(out.timeline), 'Answer the questions about your roof.');\n  need(input.consent === true, 'Tick the box so we may call you.');\n  return out;\n}\n\nconst newRef = (prefix) => prefix + '-' + Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');\n\nfunction createRecord(input, now) {\n  const rating = score(input);\n  const createdAt = now.toISOString();\n  return {\n    ref: newRef('DR'), ...input, estimate: estimate(input.bill, input.area),\n    score: rating.total, rating: rating.rating, points: rating.points, stage: 'New', createdAt,\n    callBy: new Date(now.getTime() + rating.callWithinHours * 3600000).toISOString(),\n    history: [{ at: createdAt, text: 'Enquiry received from the website' }],\n  };\n}\n\nfunction applyAction(action, input, record, now) {\n  if (!record) return { code: 404, save: false, record: null, reply: { error: 'That lead was not found.' } };\n  const next = { ...record, history: [...record.history] };\n  const at = now.toISOString();\n  if (input.stage && input.stage !== record.stage) {\n    next.stage = input.stage;\n    next.history.push({ at, text: `Moved from ${record.stage} to ${input.stage}` });\n  }\n  if (input.note) next.history.push({ at, text: input.note, note: true });\n  return { code: 200, save: true, record: next, reply: { record: next } };\n}\n\nconst publicView = ({ ref, name, estimate: e, callBy }) => ({ ref, name, estimate: e, callBy });\nconst isLate = (lead, now = new Date()) => lead.stage === 'New' && new Date(lead.callBy) < now;\n\n// This step\nconst record = createRecord($('Settings').first().json.body.payload, new Date());\nreturn [{ json: { ref: record.ref, status: record.stage, data: JSON.stringify(record), record, shown: publicView(record) } }];"
+      },
+      "id": "e5cd1a61-49ab-4648-8a7a-3c082aad77b4",
+      "name": "Score the Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Settings').first().json.tableId }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ref": "={{ $('Score the Lead').first().json.ref }}",
+            "status": "={{ $('Score the Lead').first().json.status }}",
+            "data": "={{ $('Score the Lead').first().json.data }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ref",
+              "displayName": "ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "20a7c959-b406-460e-a1fd-680294617763",
+      "name": "Save Lead",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        580,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ record: $('Score the Lead').first().json.shown }) }}",
+        "options": {}
+      },
+      "id": "0deb74fb-ee18-48cf-a72e-b63e83bf3f6f",
+      "name": "Answer the Website",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        800,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6181e14b-7ba1-4625-a0c6-4ce290c71c2b",
+              "leftValue": "={{ $('Score the Lead').first().json.record.rating }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "506cfcb7-61fa-4036-8aa3-aac2852f6b0a",
+      "name": "Is It Hot?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#sales"
+        },
+        "text": "=Hot lead {{ $('Score the Lead').first().json.record.ref }}: {{ $('Score the Lead').first().json.record.name }}, {{ $('Score the Lead').first().json.record.place }}. Bill Rs {{ $('Score the Lead').first().json.record.bill }}, {{ $('Score the Lead').first().json.record.estimate.kw }} kW. Call +91 {{ $('Score the Lead').first().json.record.phone }} within 2 hours.",
+        "otherOptions": {}
+      },
+      "id": "7b7815a0-0d05-44d6-83ad-fff88bdfbda2",
+      "name": "Tell Sales on Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1280,
+        -200
+      ],
+      "disabled": true,
+      "webhookId": "d9302701-6ed8-4ec8-9a47-eccca28ac163"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2f261b9b-53ec-44a5-95b1-c8d4f31a038b",
+              "leftValue": "={{ Boolean($('Score the Lead').first().json.record.email) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a6d36445-e9b2-4d3e-b7e4-a4b312e7cb18",
+      "name": "Gave an Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Score the Lead').first().json.record.email }}",
+        "subject": "=Your roof visit request {{ $('Score the Lead').first().json.record.ref }}",
+        "emailType": "text",
+        "message": "=Hello {{ $('Score the Lead').first().json.record.name }},\n\nThank you for asking about solar for your roof. We noted {{ $('Score the Lead').first().json.record.estimate.panels }} panels ({{ $('Score the Lead').first().json.record.estimate.kw }} kW), which could save you about Rs {{ $('Score the Lead').first().json.record.estimate.saving }} a month. We will confirm the figures when we visit.\n\nWe will call you soon to fix a day. Your number is {{ $('Score the Lead').first().json.record.ref }}.\n\nDhoop Rooftop",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "1c1d8828-092e-498b-a2c1-fbd7aed0d382",
+      "name": "Email the Customer",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1280,
+        20
+      ],
+      "disabled": true,
+      "webhookId": "81bb30e9-4c44-428b-a4a9-564be2b1c621"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Settings').first().json.tableId }}"
+        },
+        "returnAll": true
+      },
+      "id": "26642afa-9de3-4f96-8ced-098c46f6ee57",
+      "name": "Read All",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        360,
+        180
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const records = $input.all().filter((i) => i.json.data).map((i) => JSON.parse(i.json.data));\nreturn [{ json: { records } }];"
+      },
+      "id": "dfa8b742-a63d-4d8b-8712-68a8b24e8d8c",
+      "name": "Pack the List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "218dcb6d-89f8-424c-8916-d9d243105768",
+      "name": "Answer the Team Page",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        800,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Settings').first().json.tableId }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ref",
+              "condition": "eq",
+              "keyValue": "={{ $('Settings').first().json.body.payload.ref }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "6aded5b8-30e2-4078-98df-15b680e15dc6",
+      "name": "Find Lead",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        360,
+        400
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Same rules as public/js/rules.js in the website\nconst storageKey = 'dhoop-leads';\nconst publicActions = ['create'];\nconst teamActions = ['list', 'update'];\n\nconst settings = {\n  company: 'Dhoop Rooftop',\n  tariff: 8,             // rupees per unit of electricity\n  unitsPerKw: 120,       // units one kW makes in a month\n  panelWatts: 540,\n  sqftPerKw: 100,        // free roof needed for one kW\n  costPerKw: 60000,      // rupees, before any subsidy\n  shareOfBill: 0.9,      // fixed charges stay, so never promise the whole bill\n  maxKw: 10,\n};\n\nconst stages = ['New', 'Contacted', 'Site visit', 'Won', 'Lost'];\nconst roofs = ['Flat concrete', 'Sloping sheet or tile', 'Not sure'];\nconst owners = ['I own it', 'My family owns it', 'I rent'];\nconst timelines = ['This month', 'In 1 to 3 months', 'Just finding out'];\nconst areas = [200, 500, 1000];\n\nfunction estimate(bill, area) {\n  const s = settings;\n  const wanted = Math.min(bill / s.tariff / s.unitsPerKw, area / s.sqftPerKw, s.maxKw);\n  const kw = Math.max(1, Math.floor(wanted * 2) / 2);\n  const units = kw * s.unitsPerKw;\n  const saving = Math.round(Math.min(units * s.tariff, bill * s.shareOfBill) / 50) * 50;\n  const cost = kw * s.costPerKw;\n  return { kw, units, saving, cost, panels: Math.ceil((kw * 1000) / s.panelWatts), sqft: kw * s.sqftPerKw, years: Math.round((cost / (saving * 12)) * 10) / 10 };\n}\n\nfunction score(lead) {\n  const points = [\n    ['Electricity bill', lead.bill >= 8000 ? 35 : lead.bill >= 4000 ? 28 : lead.bill >= 2000 ? 18 : 8],\n    ['Can decide on the roof', lead.owner === 'I own it' ? 30 : lead.owner === 'My family owns it' ? 20 : 0],\n    ['When they want it', lead.timeline === 'This month' ? 25 : lead.timeline === 'In 1 to 3 months' ? 15 : 5],\n    ['Roof type known', lead.roof === 'Not sure' ? 0 : 10],\n  ];\n  const total = points.reduce((sum, [, p]) => sum + p, 0);\n  const rating = total >= 75 ? 'Hot' : total >= 50 ? 'Warm' : 'Cool';\n  return { total, rating, points, callWithinHours: { Hot: 2, Warm: 24, Cool: 72 }[rating] };\n}\n\nconst text = (value, max) => String(value ?? '').replace(/\\s+/g, ' ').trim().slice(0, max);\nconst need = (ok, message) => { if (!ok) throw new Error(message); };\n\nfunction clean(action, input) {\n  if (action === 'list') return {};\n  if (action === 'update') {\n    const out = { ref: text(input.ref, 20), stage: text(input.stage, 20), note: text(input.note, 800) };\n    need(out.ref, 'The lead number is missing.');\n    need(!out.stage || stages.includes(out.stage), 'That stage does not exist.');\n    need(out.stage || out.note, 'Write a note or choose a stage.');\n    return out;\n  }\n  const out = {\n    name: text(input.name, 80), phone: String(input.phone ?? '').replace(/\\D/g, '').slice(-10), email: text(input.email, 120).toLowerCase(),\n    place: text(input.place, 100), bill: Number(input.bill), area: Number(input.area),\n    roof: text(input.roof, 40), owner: text(input.owner, 40), timeline: text(input.timeline, 40),\n  };\n  need(!text(input.website, 50), 'We could not accept this form.');\n  need(out.name.length > 1, 'Enter your name.');\n  need(/^[6-9]\\d{9}$/.test(out.phone), 'Enter a 10-digit mobile number.');\n  need(!out.email || /^[^\\s@<>]+@[^\\s@<>]+\\.[^\\s@<>]+$/.test(out.email), 'Check the email address.');\n  need(out.place.length > 1, 'Enter your area and city.');\n  need(out.bill >= 500 && out.bill <= 100000, 'Enter a monthly bill between ₹500 and ₹1,00,000.');\n  need(areas.includes(out.area), 'Choose how much roof is free.');\n  need(roofs.includes(out.roof) && owners.includes(out.owner) && timelines.includes(out.timeline), 'Answer the questions about your roof.');\n  need(input.consent === true, 'Tick the box so we may call you.');\n  return out;\n}\n\nconst newRef = (prefix) => prefix + '-' + Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');\n\nfunction createRecord(input, now) {\n  const rating = score(input);\n  const createdAt = now.toISOString();\n  return {\n    ref: newRef('DR'), ...input, estimate: estimate(input.bill, input.area),\n    score: rating.total, rating: rating.rating, points: rating.points, stage: 'New', createdAt,\n    callBy: new Date(now.getTime() + rating.callWithinHours * 3600000).toISOString(),\n    history: [{ at: createdAt, text: 'Enquiry received from the website' }],\n  };\n}\n\nfunction applyAction(action, input, record, now) {\n  if (!record) return { code: 404, save: false, record: null, reply: { error: 'That lead was not found.' } };\n  const next = { ...record, history: [...record.history] };\n  const at = now.toISOString();\n  if (input.stage && input.stage !== record.stage) {\n    next.stage = input.stage;\n    next.history.push({ at, text: `Moved from ${record.stage} to ${input.stage}` });\n  }\n  if (input.note) next.history.push({ at, text: input.note, note: true });\n  return { code: 200, save: true, record: next, reply: { record: next } };\n}\n\nconst publicView = ({ ref, name, estimate: e, callBy }) => ({ ref, name, estimate: e, callBy });\nconst isLate = (lead, now = new Date()) => lead.stage === 'New' && new Date(lead.callBy) < now;\n\n// This step\nconst { action, payload } = $('Settings').first().json.body;\nconst saved = $input.first().json.data;\nconst result = applyAction(action, payload, saved ? JSON.parse(saved) : null, new Date());\nconst record = result.record;\nreturn [{ json: { ...result, record, ref: record?.ref ?? '', status: record?.stage ?? '', data: JSON.stringify(record) } }];"
+      },
+      "id": "fb4034a4-61bb-4666-986a-1da44b0f2a17",
+      "name": "Make the Change",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ae10f4ed-edcc-45e3-b1cc-3a18a8e1d80a",
+              "leftValue": "={{ $json.save }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "3bd2ede3-a3e0-4373-bb94-167a84ced129",
+      "name": "Anything to Save?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Settings').first().json.tableId }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ref",
+              "condition": "eq",
+              "keyValue": "={{ $('Make the Change').first().json.ref }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ref": "={{ $('Make the Change').first().json.ref }}",
+            "status": "={{ $('Make the Change').first().json.status }}",
+            "data": "={{ $('Make the Change').first().json.data }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ref",
+              "displayName": "ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8b48d598-dd91-4515-b766-3d52336bfde0",
+      "name": "Save the Change",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($('Make the Change').first().json.reply) }}",
+        "options": {
+          "responseCode": "={{ $('Make the Change').first().json.code }}"
+        }
+      },
+      "id": "1fa19cb4-925d-488b-9247-251cddb78e71",
+      "name": "Answer With the Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1280,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Settings').first().json.tableId }}"
+        },
+        "returnAll": true
+      },
+      "id": "619ed2f7-4334-4466-8749-8aeaf94b8bc2",
+      "name": "Read for the Timer",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        360,
+        680
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Same rules as public/js/rules.js in the website\nconst storageKey = 'dhoop-leads';\nconst publicActions = ['create'];\nconst teamActions = ['list', 'update'];\n\nconst settings = {\n  company: 'Dhoop Rooftop',\n  tariff: 8,             // rupees per unit of electricity\n  unitsPerKw: 120,       // units one kW makes in a month\n  panelWatts: 540,\n  sqftPerKw: 100,        // free roof needed for one kW\n  costPerKw: 60000,      // rupees, before any subsidy\n  shareOfBill: 0.9,      // fixed charges stay, so never promise the whole bill\n  maxKw: 10,\n};\n\nconst stages = ['New', 'Contacted', 'Site visit', 'Won', 'Lost'];\nconst roofs = ['Flat concrete', 'Sloping sheet or tile', 'Not sure'];\nconst owners = ['I own it', 'My family owns it', 'I rent'];\nconst timelines = ['This month', 'In 1 to 3 months', 'Just finding out'];\nconst areas = [200, 500, 1000];\n\nfunction estimate(bill, area) {\n  const s = settings;\n  const wanted = Math.min(bill / s.tariff / s.unitsPerKw, area / s.sqftPerKw, s.maxKw);\n  const kw = Math.max(1, Math.floor(wanted * 2) / 2);\n  const units = kw * s.unitsPerKw;\n  const saving = Math.round(Math.min(units * s.tariff, bill * s.shareOfBill) / 50) * 50;\n  const cost = kw * s.costPerKw;\n  return { kw, units, saving, cost, panels: Math.ceil((kw * 1000) / s.panelWatts), sqft: kw * s.sqftPerKw, years: Math.round((cost / (saving * 12)) * 10) / 10 };\n}\n\nfunction score(lead) {\n  const points = [\n    ['Electricity bill', lead.bill >= 8000 ? 35 : lead.bill >= 4000 ? 28 : lead.bill >= 2000 ? 18 : 8],\n    ['Can decide on the roof', lead.owner === 'I own it' ? 30 : lead.owner === 'My family owns it' ? 20 : 0],\n    ['When they want it', lead.timeline === 'This month' ? 25 : lead.timeline === 'In 1 to 3 months' ? 15 : 5],\n    ['Roof type known', lead.roof === 'Not sure' ? 0 : 10],\n  ];\n  const total = points.reduce((sum, [, p]) => sum + p, 0);\n  const rating = total >= 75 ? 'Hot' : total >= 50 ? 'Warm' : 'Cool';\n  return { total, rating, points, callWithinHours: { Hot: 2, Warm: 24, Cool: 72 }[rating] };\n}\n\nconst text = (value, max) => String(value ?? '').replace(/\\s+/g, ' ').trim().slice(0, max);\nconst need = (ok, message) => { if (!ok) throw new Error(message); };\n\nfunction clean(action, input) {\n  if (action === 'list') return {};\n  if (action === 'update') {\n    const out = { ref: text(input.ref, 20), stage: text(input.stage, 20), note: text(input.note, 800) };\n    need(out.ref, 'The lead number is missing.');\n    need(!out.stage || stages.includes(out.stage), 'That stage does not exist.');\n    need(out.stage || out.note, 'Write a note or choose a stage.');\n    return out;\n  }\n  const out = {\n    name: text(input.name, 80), phone: String(input.phone ?? '').replace(/\\D/g, '').slice(-10), email: text(input.email, 120).toLowerCase(),\n    place: text(input.place, 100), bill: Number(input.bill), area: Number(input.area),\n    roof: text(input.roof, 40), owner: text(input.owner, 40), timeline: text(input.timeline, 40),\n  };\n  need(!text(input.website, 50), 'We could not accept this form.');\n  need(out.name.length > 1, 'Enter your name.');\n  need(/^[6-9]\\d{9}$/.test(out.phone), 'Enter a 10-digit mobile number.');\n  need(!out.email || /^[^\\s@<>]+@[^\\s@<>]+\\.[^\\s@<>]+$/.test(out.email), 'Check the email address.');\n  need(out.place.length > 1, 'Enter your area and city.');\n  need(out.bill >= 500 && out.bill <= 100000, 'Enter a monthly bill between ₹500 and ₹1,00,000.');\n  need(areas.includes(out.area), 'Choose how much roof is free.');\n  need(roofs.includes(out.roof) && owners.includes(out.owner) && timelines.includes(out.timeline), 'Answer the questions about your roof.');\n  need(input.consent === true, 'Tick the box so we may call you.');\n  return out;\n}\n\nconst newRef = (prefix) => prefix + '-' + Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');\n\nfunction createRecord(input, now) {\n  const rating = score(input);\n  const createdAt = now.toISOString();\n  return {\n    ref: newRef('DR'), ...input, estimate: estimate(input.bill, input.area),\n    score: rating.total, rating: rating.rating, points: rating.points, stage: 'New', createdAt,\n    callBy: new Date(now.getTime() + rating.callWithinHours * 3600000).toISOString(),\n    history: [{ at: createdAt, text: 'Enquiry received from the website' }],\n  };\n}\n\nfunction applyAction(action, input, record, now) {\n  if (!record) return { code: 404, save: false, record: null, reply: { error: 'That lead was not found.' } };\n  const next = { ...record, history: [...record.history] };\n  const at = now.toISOString();\n  if (input.stage && input.stage !== record.stage) {\n    next.stage = input.stage;\n    next.history.push({ at, text: `Moved from ${record.stage} to ${input.stage}` });\n  }\n  if (input.note) next.history.push({ at, text: input.note, note: true });\n  return { code: 200, save: true, record: next, reply: { record: next } };\n}\n\nconst publicView = ({ ref, name, estimate: e, callBy }) => ({ ref, name, estimate: e, callBy });\nconst isLate = (lead, now = new Date()) => lead.stage === 'New' && new Date(lead.callBy) < now;\n\n// This step\nconst leads = $input.all().filter((i) => i.json.data).map((i) => JSON.parse(i.json.data));\nconst toCall = leads.filter((l) => l.stage === 'New').sort((a, b) => new Date(a.callBy) - new Date(b.callBy));\nif (!toCall.length) return [];\nconst lines = toCall.map((l) => `${isLate(l) ? 'LATE' : l.rating}: ${l.name}, ${l.place}, +91 ${l.phone}, ${l.estimate.kw} kW`);\nreturn [{ json: { text: `Calls for today (${toCall.length})\\n` + lines.join('\\n') } }];"
+      },
+      "id": "1d2e182d-b2ab-48e0-932b-7c90c70935b1",
+      "name": "Write the Call List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#sales"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "65af57df-463f-4b2c-8dff-844fc4ecc3a1",
+      "name": "Post the Call List",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        800,
+        680
+      ],
+      "disabled": true,
+      "webhookId": "348e8e98-66cd-440e-a2b9-bf3b5ac187d1"
+    }
+  ],
+  "connections": {
+    "Website and Team Page": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Morning at 9:00": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "What Is Needed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What Is Needed?": {
+      "main": [
+        [
+          {
+            "node": "Score the Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read All",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read for the Timer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score the Lead": {
+      "main": [
+        [
+          {
+            "node": "Save Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead": {
+      "main": [
+        [
+          {
+            "node": "Answer the Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer the Website": {
+      "main": [
+        [
+          {
+            "node": "Is It Hot?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Gave an Email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is It Hot?": {
+      "main": [
+        [
+          {
+            "node": "Tell Sales on Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gave an Email?": {
+      "main": [
+        [
+          {
+            "node": "Email the Customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read All": {
+      "main": [
+        [
+          {
+            "node": "Pack the List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pack the List": {
+      "main": [
+        [
+          {
+            "node": "Answer the Team Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Lead": {
+      "main": [
+        [
+          {
+            "node": "Make the Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the Change": {
+      "main": [
+        [
+          {
+            "node": "Anything to Save?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to Save?": {
+      "main": [
+        [
+          {
+            "node": "Save the Change",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer With the Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the Change": {
+      "main": [
+        [
+          {
+            "node": "Answer With the Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read for the Timer": {
+      "main": [
+        [
+          {
+            "node": "Write the Call List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the Call List": {
+      "main": [
+        [
+          {
+            "node": "Post the Call List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "pinData": {}
+}
